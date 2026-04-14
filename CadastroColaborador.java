@@ -44,7 +44,7 @@ public class CadastroColaborador {
                         break;
 
                     case 4:
-                        exibirFolhaPagamento (colaboradores);
+                        exibirFolhaPagamento(colaboradores);
                         break;
 
                     case 0:
@@ -105,13 +105,27 @@ public class CadastroColaborador {
         int registro = entrada.nextInt();
         entrada.nextLine();
 
-        System.out.println("Insira o valor total das vendas realizadas: ");
-        double vendas = entrada.nextDouble();
+        double vendas;
+        do {
+            System.out.println("Insira o valor total das vendas realizadas: ");
+            vendas = entrada.nextDouble();
+            entrada.nextLine();
+
+            if (vendas <= 0) {
+                System.out.println("Valor inválido inserido, tente novamente.");
+            }
+        } while (vendas <= 0);
+
+        double porcentagemComissao;
+        do {
+            System.out.println("Informe comissão percentual: ");
+        porcentagemComissao = entrada.nextDouble();
         entrada.nextLine();
 
-        System.out.println("Informe comissão percentual: ");
-        double porcentagemComissao = entrada.nextDouble();
-        entrada.nextLine();
+        if (porcentagemComissao <= 0) {
+            System.out.println("Valor inválido inserido, tente novamente.");
+        }
+        } while (porcentagemComissao <= 0);
 
         double salarioFinal = valorBase + (vendas * porcentagemComissao / 100);
 
@@ -136,13 +150,27 @@ public class CadastroColaborador {
         int registro = entrada.nextInt();
         entrada.nextLine();
 
-        System.out.println("Insira o número de peças produzidas: ");
-        double pecasProduzidas = entrada.nextDouble();
+        double pecasProduzidas;
+        do {
+            System.out.println("Insira o número de peças produzidas: ");
+        pecasProduzidas = entrada.nextDouble();
         entrada.nextLine();
 
-        System.out.println("Informe o valor das peças produzidas: ");
-        double valorPecas = entrada.nextDouble();
+        if (pecasProduzidas <= 0) {
+            System.out.println("Valor invalido inserido, tente novamente.");
+        }
+        } while (pecasProduzidas <= 0);
+
+        double valorPecas;
+        do {
+            System.out.println("Informe o valor das peças produzidas: ");
+        valorPecas = entrada.nextDouble();
         entrada.nextLine();
+
+        if (valorPecas <= 0) {
+            System.out.println("Valor invalido inserido, tente novamente.");
+        }
+        } while (valorPecas <= 0);
 
         double salarioFinal = valorBase + (pecasProduzidas * valorPecas);
 
