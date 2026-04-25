@@ -17,9 +17,9 @@ public class CadastroColaborador {
                 int opcao = entrada.nextInt();
                 entrada.nextLine();
 
+                boolean continuar;
                 switch (opcao) {
                     case 1:
-                        boolean continuar;
 
                         do {
                             // O método faz o trabalho e nos diz se deve continuar
