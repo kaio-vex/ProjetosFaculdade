@@ -1,74 +1,7 @@
-package ProjetosFaculdade;
-
-import java.util.Locale;
-import java.util.Scanner;
 import java.util.ArrayList;
+import java.util.Scanner;
 
-public class CadastroColaborador {
-
-    static final double SALARIO_BASE = 2000.0;
-
-    public static void main(String[] args) {
-        try (Scanner entrada = new Scanner(System.in).useLocale(Locale.US)) {
-            ArrayList<String> colaboradores = new ArrayList<>();
-
-            boolean rodando = true;
-
-            do {
-                exibirmenu();
-                int opcao = entrada.nextInt();
-                entrada.nextLine();
-
-                switch (opcao) {
-                    case 1:
-                        boolean continuar;
-
-                        do {
-                            // O método faz o trabalho e nos diz se deve continuar
-                            continuar = executarCadastro(entrada, colaboradores, SALARIO_BASE);
-                        } while (continuar);
-                        break;
-
-                    case 2:
-
-                        do {
-                            continuar = executarCadastroComissionado(entrada, colaboradores, SALARIO_BASE);
-                        } while (continuar);
-                        break;
-
-                    case 3:
-
-                        do {
-                            continuar = executarCadastroProducao(entrada, colaboradores, SALARIO_BASE);
-                        } while (continuar);
-                        break;
-
-                    case 4:
-                        exibirFolhaPagamento(colaboradores);
-                        break;
-
-                    case 0:
-                        rodando = false;
-                        System.out.println("Encerrando sistema.");
-                        break;
-
-                    default:
-                        System.out.println("Opção selecionada é inválida, tente novamente.");
-
-                }
-            } while (rodando);
-        }
-    }
-
-    public static void exibirmenu() {
-        System.out.println("Informe que tipo de cadastro você quer fazer: ");
-        System.out.println("Opção 1: Cadastro de Colaborador Padrão");
-        System.out.println("Opção 2: Cadastro de Colaborador Comissionado.");
-        System.out.println("Opção 3: Cadastro de Colaborador de Produção.");
-        System.out.println("Opção 4: Gerar Folha de Pagamento.");
-        System.out.println("Opção 0: Fechar sistema.");
-    }
-
+public class ColaboradorService {
     public static boolean executarCadastro(Scanner entrada, ArrayList<String> lista, double valorBase) {
         System.out.println("\n--- CADASTRANDO COLABORADOR COMUM ---");
         System.out.println("Insira o nome (ou 'parar'): ");
@@ -91,7 +24,6 @@ public class CadastroColaborador {
         System.out.println("Colaborador cadastrado com sucesso!");
         return true; // Retorna 'true' para indicar que o cadastro aconteceu e pode continuar
     }
-
     public static boolean executarCadastroComissionado(Scanner entrada, ArrayList<String> lista, double valorBase) {
         System.out.println("\n --- CADASTRANDO COLABORADOR COMISSIONADO ---");
         System.out.println("Insira o nome (ou 'parar'): ");
@@ -119,12 +51,12 @@ public class CadastroColaborador {
         double porcentagemComissao;
         do {
             System.out.println("Informe comissão percentual: ");
-        porcentagemComissao = entrada.nextDouble();
-        entrada.nextLine();
+            porcentagemComissao = entrada.nextDouble();
+            entrada.nextLine();
 
-        if (porcentagemComissao <= 0) {
-            System.out.println("Valor inválido inserido, tente novamente.");
-        }
+            if (porcentagemComissao <= 0) {
+                System.out.println("Valor inválido inserido, tente novamente.");
+            }
         } while (porcentagemComissao <= 0);
 
         double salarioFinal = valorBase + (vendas * porcentagemComissao / 100);
@@ -153,23 +85,23 @@ public class CadastroColaborador {
         double pecasProduzidas;
         do {
             System.out.println("Insira o número de peças produzidas: ");
-        pecasProduzidas = entrada.nextDouble();
-        entrada.nextLine();
+            pecasProduzidas = entrada.nextDouble();
+            entrada.nextLine();
 
-        if (pecasProduzidas <= 0) {
-            System.out.println("Valor invalido inserido, tente novamente.");
-        }
+            if (pecasProduzidas <= 0) {
+                System.out.println("Valor invalido inserido, tente novamente.");
+            }
         } while (pecasProduzidas <= 0);
 
         double valorPecas;
         do {
             System.out.println("Informe o valor das peças produzidas: ");
-        valorPecas = entrada.nextDouble();
-        entrada.nextLine();
+            valorPecas = entrada.nextDouble();
+            entrada.nextLine();
 
-        if (valorPecas <= 0) {
-            System.out.println("Valor invalido inserido, tente novamente.");
-        }
+            if (valorPecas <= 0) {
+                System.out.println("Valor invalido inserido, tente novamente.");
+            }
         } while (valorPecas <= 0);
 
         double salarioFinal = valorBase + (pecasProduzidas * valorPecas);
