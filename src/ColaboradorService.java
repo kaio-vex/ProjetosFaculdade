@@ -59,9 +59,10 @@ public class ColaboradorService {
             }
         } while (porcentagemComissao <= 0);
 
-        double salarioFinal = valorBase + (vendas * porcentagemComissao / 100);
+        double vendasComissao = (vendas * porcentagemComissao) / 100;
+        double salarioFinal = valorBase + vendasComissao;
 
-        String dadosParaSalvar = formatarColaborador(nome, registro, salarioFinal);
+        String dadosParaSalvar = formatarColaboradorComissionado(nome, registro, valorBase,vendasComissao,salarioFinal);
         lista.add(dadosParaSalvar);
 
         System.out.println("Colaborador cadastrado com sucesso!");
@@ -104,9 +105,10 @@ public class ColaboradorService {
             }
         } while (valorPecas <= 0);
 
-        double salarioFinal = valorBase + (pecasProduzidas * valorPecas);
+        double produtividade = pecasProduzidas * valorPecas;
+        double salarioFinal = valorBase + produtividade;
 
-        String dadosParaSalvar = formatarColaborador(nome, registro, salarioFinal);
+        String dadosParaSalvar = formatarColaboradorProducao(nome, registro, valorBase,produtividade,salarioFinal);
         lista.add(dadosParaSalvar);
 
         System.out.println("Colaborador cadastrado com sucesso!");
@@ -129,7 +131,22 @@ public class ColaboradorService {
         System.out.println("========================================\n");
     }
 
+    //Colaborador Padrão
     public static String formatarColaborador(String nome, int registro, double salarioFinal) {
         return String.format("Nome: %s | Reg: %d | Salário: R$ %.2f", nome, registro, salarioFinal);
+    }
+    //Colaborador Comissionado
+    public static String formatarColaboradorComissionado(String nome, int registro, double salarioBase, double comissao, double salarioFinal) {
+        return String.format("Nome: %s | Reg: %d | Salário Base: R$ %.2f | Comissão: R$ %.2f | Salário Final: R$ %.2f",
+                nome, registro, salarioBase, comissao, salarioFinal
+        );
+    }
+
+    // Colaborador de Produção
+    public static String formatarColaboradorProducao(String nome, int registro, double salarioBase, double produtividade, double salarioFinal) {
+        return String.format(
+                "Nome: %s | Reg: %d | Salário Base: R$ %.2f | Produtividade: R$ %.2f | Salário Final: R$ %.2f",
+                nome, registro, salarioBase, produtividade, salarioFinal
+        );
     }
 }
