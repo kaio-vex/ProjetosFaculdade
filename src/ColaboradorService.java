@@ -83,10 +83,10 @@ public class ColaboradorService {
         int registro = entrada.nextInt();
         entrada.nextLine();
 
-        double pecasProduzidas;
+        int pecasProduzidas;
         do {
             System.out.println("Insira o número de peças produzidas: ");
-            pecasProduzidas = entrada.nextDouble();
+            pecasProduzidas = entrada.nextInt();
             entrada.nextLine();
 
             if (pecasProduzidas <= 0) {
